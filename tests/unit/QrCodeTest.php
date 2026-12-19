@@ -308,7 +308,11 @@ class QrCodeTest extends \Codeception\Test\Unit
     private function assertValidSvg(string $svg): void
     {
         $this->assertStringContainsString('<svg', $svg);
-        $this->assertNotFalse(simplexml_load_string($svg), 'Output is not valid SVG/XML');
+        // The label font is embedded as base64 (~22 MB); newer libxml2 rejects text nodes that large without PARSEHUGE.
+        $this->assertNotFalse(
+            simplexml_load_string($svg, \SimpleXMLElement::class, LIBXML_PARSEHUGE),
+            'Output is not valid SVG/XML'
+        );
     }
 
     protected function normalizeString($string)
