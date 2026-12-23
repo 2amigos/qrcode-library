@@ -19,6 +19,7 @@ use Da\QrCode\Format\MailMessageFormat;
 use Da\QrCode\Format\MailToFormat;
 use Da\QrCode\Format\MeCardFormat;
 use Da\QrCode\Format\MmsFormat;
+use Da\QrCode\Format\NanoFormat;
 use Da\QrCode\Format\PhoneFormat;
 use Da\QrCode\Format\SmsFormat;
 use Da\QrCode\Format\VCardFormat;
@@ -36,6 +37,7 @@ final class Format
     public const MAIL_TO = MailToFormat::class;
     public const ME_CARD = MeCardFormat::class;
     public const MMS = MmsFormat::class;
+    public const NANO = NanoFormat::class;
     public const PHONE_FORMAT = PhoneFormat::class;
     public const SNS_FORMAT = SmsFormat::class;
     public const V_CARD = VCardFormat::class;

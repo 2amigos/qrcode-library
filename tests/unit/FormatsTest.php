@@ -18,6 +18,7 @@ use Da\QrCode\Format\MailMessageFormat;
 use Da\QrCode\Format\MailToFormat;
 use Da\QrCode\Format\MeCardFormat;
 use Da\QrCode\Format\MmsFormat;
+use Da\QrCode\Format\NanoFormat;
 use Da\QrCode\Format\PhoneFormat;
 use Da\QrCode\Format\SmsFormat;
 use Da\QrCode\Format\VCardFormat;
@@ -132,6 +133,24 @@ class FormatsTest extends \Codeception\Test\Unit
         $bitcoin = new BtcFormat(['address' => 'test-address', 'amount' => 1, 'name' => 'antonio']);
 
         $this->tester->assertEquals('bitcoin:test-address?amount=1&label=antonio', $bitcoin->getText());
+    }
+
+    public function testNano()
+    {
+        $address = 'nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3';
+        $nano = new NanoFormat([
+            'address' => $address,
+            'amount' => '1000000000000000000000000000000',
+            'name' => 'Antonio Ramirez',
+            'message' => 'Order #1',
+        ]);
+
+        $this->tester->assertEquals(
+            "nano:{$address}?amount=1000000000000000000000000000000&label=Antonio%20Ramirez&message=Order%20%231",
+            $nano->getText()
+        );
+
+        $this->tester->assertEquals("nano:{$address}", (new NanoFormat(['address' => $address]))->getText());
     }
 
     public function testYoutube()

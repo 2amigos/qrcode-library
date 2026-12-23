@@ -69,6 +69,7 @@ nav:
       - Mailto: formats/mail-to.md
       - MeCard: formats/me-card.md
       - MMS: formats/mms.md
+      - Nano (XNO): formats/nano.md
       - Phone: formats/phone.md
       - SMS: formats/sms.md
       - vCard: formats/vcard.md
